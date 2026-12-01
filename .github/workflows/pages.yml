@@ -3,25 +3,38 @@ name: 发布 GitHub Pages
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: github-pages
+  group: github-pages-${{ github.event.pull_request.number || 'deploy' }}
   cancel-in-progress: false
 
 jobs:
+  check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm run verify
   build:
-    if: github.event.repository.name == format('{0}.github.io', github.repository_owner)
+    if: github.event_name != 'pull_request' && github.event.repository.name == format('{0}.github.io', github.repository_owner)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: withastro/action@v6
         with:
           node-version: 24
-          build-cmd: npm run check && npm run build
+          build-cmd: npm run verify
         env:
           SITE_URL: https://${{ github.repository_owner }}.github.io
   deploy:

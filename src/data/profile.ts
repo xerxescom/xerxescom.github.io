@@ -67,10 +67,10 @@ type Profile = {
 export const profile: Profile = {
   name: "Xerxes",
   language: "zh-CN",
-  title: "Xerxes · Python 后端与 AI 工具",
+  title: "Xerxes · Python 后端与 AI 应用",
   description:
     "Xerxes 的个人主页，介绍 Python 后端、异步任务调度、数据处理和 AI 应用交付经历，以及个人开源项目。",
-  role: "Python 后端 · AI 应用",
+  role: "Python 后端与 AI 应用",
   intro:
     "主要从事 Python 后端开发，具备异步任务调度、文档解析和模型服务部署经验。曾独立交付本地 AI 工具与移动应用。",
   github: "https://github.com/xerxescom",
@@ -99,7 +99,7 @@ export const profile: Profile = {
       name: "FundPilot",
       category: "全栈应用",
       description:
-        "净值、持仓与风险提醒分散时，回看组合变化需要反复切换工具。FundPilot 把这些信息和任务历史汇集在一个本地工作台。",
+        "净值、持仓与风险提醒分散时，回看组合变化需要反复切换工具。FundPilot 把这些信息和任务历史汇集在一个本地投研工作台。",
       tech: ["FastAPI", "PostgreSQL", "Vue 3", "ECharts", "Ollama"],
       source: "https://github.com/xerxescom/FundPilot",
     },
@@ -123,8 +123,8 @@ export const profile: Profile = {
   about: {
     title: "关于我",
     paragraphs: [
-      "计算机科学与技术本科毕业。2019 年起从事 Python 后端开发与数据处理，工作涉及接口设计、数据建模、异步任务调度及生产环境部署与维护。",
-      "曾独立交付本地 AI 工具与移动应用。使用 AI 辅助开发时，依据项目规范开展人工代码审查和测试。移动应用的交付流程包括构建验证、真机测试与发布检查。",
+      "计算机科学与技术本科毕业，2019 年开始做后端开发。用 AI 辅助开发时，我会按项目规范逐项审查改动，通过测试验证关键路径。移动端交付也会做构建验证、真机测试和发布检查。",
+      "在个人项目里，我重视本地运行和故障降级。阅读器在设备上处理文件和阅读数据，FundPilot 在本地模型不可用时可用规则生成摘要。",
     ],
   },
   experience: {
@@ -136,7 +136,7 @@ export const profile: Profile = {
         summary:
           "负责异步 Worker 的设计与开发，覆盖任务分发、执行状态流转、结果回写和失败处理。",
         detail:
-          "用 Redis List 和 Lua 把任务领取与状态更新合并为原子操作，降低并发下重复领取和状态不一致的风险，并补充执行日志。",
+          "用 Redis List 和 Lua 将领取与状态变更合并为原子操作，缩小并发重复领取的窗口。执行日志可用于追踪任务状态与失败原因。",
       },
       {
         title: "多格式文档解析",
@@ -144,7 +144,7 @@ export const profile: Profile = {
         summary:
           "维护 XML 和 HTML 报告的结构化解析与指标计算，适配不同来源和版本的字段差异。",
         detail:
-          "与数据分析团队核对指标口径，用历史数据回放验证规则变更，并配合 Java 下游服务完成接口联调。",
+          "用历史样本回放检查规则变更后的指标输出，与数据分析团队核对口径，再与 Java 下游服务验证字段和接口响应。",
       },
       {
         title: "模型服务与部署",
@@ -152,7 +152,7 @@ export const profile: Profile = {
         summary:
           "参与数据清洗、探索性分析和结果报告生成，用 FastAPI 将模型推理封装为统一接口。",
         detail:
-          "参与 Docker 容器化部署与现场联调，排查环境依赖、服务日志和接口问题，验证版本交付。",
+          "现场联调时，通过统一接口验证推理响应，并结合 Docker 环境和服务日志定位依赖及接口问题。",
       },
     ],
   },
@@ -161,8 +161,8 @@ export const profile: Profile = {
   },
   projects: [
     {
-      name: "HarmonyOS 离线阅读器",
-      category: "个人独立交付",
+      name: "栖页 · HarmonyOS 离线阅读器",
+      category: "鸿蒙原生应用",
       description:
         "独立开发并上架的原生 TXT 阅读器，支持多编码导入、章节识别、全文搜索与进度恢复。文件和阅读数据在设备本地处理。",
       tech: ["HarmonyOS", "ArkTS", "ArkUI"],
@@ -207,11 +207,11 @@ export const profile: Profile = {
   skills: [
     {
       title: "后端与调度",
-      items: ["Python", "FastAPI", "Django", "Redis", "Lua", "REST API"],
+      items: ["Python", "FastAPI", "Redis", "Lua", "REST API"],
     },
     {
       title: "数据处理",
-      items: ["PostgreSQL", "MySQL", "Neo4j", "Pandas", "Plotly"],
+      items: ["PostgreSQL", "Pandas", "XML / HTML", "数据回放校验"],
     },
     {
       title: "AI 应用",
@@ -224,8 +224,9 @@ export const profile: Profile = {
   ],
   contact: {
     title: "联系我",
-    description: "欢迎在 GitHub 上交流项目、工具和实现思路。",
+    description: "欢迎发邮件联系，也可以在 GitHub 上交流项目。",
     links: [
+      { label: "a1182755839@gmail.com", href: "mailto:a1182755839@gmail.com" },
       { label: "GitHub · xerxescom", href: "https://github.com/xerxescom" },
     ],
   },
@@ -236,5 +237,5 @@ export const profile: Profile = {
   },
   footer: "Xerxes · 个人主页",
   shareImage: "/social.png",
-  shareAlt: "Xerxes，Python 后端与 AI 工具",
+  shareAlt: "Xerxes，Python 后端与 AI 应用",
 };

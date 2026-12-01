@@ -9,13 +9,11 @@
 ```bash
 npm ci
 npm run dev
-npm run format:check
-npm run check
-npm run build
+npm run verify
 npm run preview
 ```
 
-生产文件位于 `dist/`。改动后可用 `npm run format` 自动格式化。
+生产文件位于 `dist/`。`npm run verify` 依次执行格式检查、类型检查和生产构建。改动后可用 `npm run format` 自动格式化。
 
 ## 更新内容
 
@@ -27,12 +25,12 @@ npm run preview
 
 ## Cloudflare Pages
 
-将独立公开仓库 `xerxes-homepage` 接入 Cloudflare Pages 的 Git 集成。生产分支选 `main`，构建命令填 `npm run check && npm run build`，输出目录填 `dist`，设置 `NODE_VERSION=24`。生产环境建议将 `SITE_URL` 设为固定站点地址。以后推送 `main` 即可更新。
+将独立公开仓库 `xerxes-homepage` 接入 Cloudflare Pages 的 Git 集成。生产分支选 `main`，构建命令填 `npm run verify`，输出目录填 `dist`，设置 `NODE_VERSION=24`。生产环境建议将 `SITE_URL` 设为固定站点地址。以后推送 `main` 即可更新。
 
 [Cloudflare Pages Git 集成说明](https://developers.cloudflare.com/pages/get-started/git-integration/)
 
 ## GitHub Pages
 
-使用独立公开仓库 `xerxescom.github.io`，在仓库的 Settings → Pages 把来源设为 GitHub Actions。推送 `main` 或在 Actions 手动运行「发布 GitHub Pages」。工作流通过类型检查后构建并发布到 `https://xerxescom.github.io`。
+使用独立公开仓库 `xerxescom.github.io`，在仓库的 Settings → Pages 把来源设为 GitHub Actions。推送 `main` 或在 Actions 手动运行「发布 GitHub Pages」。发布前须通过 `npm run verify`。提交到 `main` 的拉取请求也会执行同一组检查。
 
 [Astro 的 GitHub Pages 部署说明](https://docs.astro.build/en/guides/deploy/github/)

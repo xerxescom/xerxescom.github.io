@@ -12,7 +12,7 @@ const links = [
   { href: project.npm, label: actions.npm },
   { href: project.demo, label: actions.demo },
   { href: project.store, label: actions.store },
-].filter((link) => link.href);
+].filter((link): link is { href: string; label: string } => Boolean(link.href));
 ---
 
 {links.length > 0 && (
@@ -26,6 +26,9 @@ const links = [
         aria-label={`${project.name} · ${label}${actions.external}`}
       >
         {label}
+        <span class="external-mark" aria-hidden="true">
+          ↗
+        </span>
       </a>
     ))}
   </div>

@@ -1,0 +1,30 @@
+---
+import ThemeHead from "../components/ThemeHead.astro";
+import { profile } from "../data/profile";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  bodyId?: string;
+}
+
+const { title, description, bodyId } = Astro.props;
+---
+
+<!doctype html>
+<html lang={profile.language}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <ThemeHead />
+    <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <slot name="head" />
+  </head>
+  <body id={bodyId}>
+    <slot />
+  </body>
+</html>

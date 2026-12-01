@@ -1,5 +1,5 @@
 ---
-import { darkQuery, themeColors } from "../data/theme";
+import { darkQuery, themeColors, themeStorageKey } from "../data/theme";
 ---
 
 <meta
@@ -9,21 +9,16 @@ import { darkQuery, themeColors } from "../data/theme";
 />
 <meta name="theme-color" content={themeColors.dark} media={darkQuery} />
 <meta name="color-scheme" content="light dark" />
-<script define:vars={{ darkQuery, themeColors }}>
+<script define:vars={{ themeColors, themeStorageKey }}>
   let saved;
   try {
-    saved = localStorage.getItem("xerxes-theme");
+    saved = localStorage.getItem(themeStorageKey);
   } catch {}
 
   if (saved === "dark" || saved === "light") {
     document.documentElement.dataset.theme = saved;
+    document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+      meta.setAttribute("content", themeColors[saved]);
+    });
   }
-  const theme =
-    document.documentElement.dataset.theme ||
-    (typeof matchMedia === "function" && matchMedia(darkQuery).matches
-      ? "dark"
-      : "light");
-  document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
-    meta.setAttribute("content", themeColors[theme]);
-  });
 </script>
