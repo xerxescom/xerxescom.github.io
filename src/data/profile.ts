@@ -62,6 +62,8 @@ type Profile = {
     description: string;
     links: ProfileLink[];
     copyLabel: string;
+    copiedLabel: string;
+    copyFailedLabel: string;
     copySuccess: string;
     copyFailure: string;
   };
@@ -233,6 +235,8 @@ export const profile: Profile = {
     title: "联系我",
     description: "欢迎发邮件联系，也可以在 GitHub 上交流项目。",
     copyLabel: "复制邮箱",
+    copiedLabel: "已复制",
+    copyFailedLabel: "复制失败",
     copySuccess: "邮箱已复制",
     copyFailure: "未能自动复制，请手动复制邮箱地址。",
     links: [

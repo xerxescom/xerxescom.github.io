@@ -279,24 +279,35 @@ const person = JSON.stringify({
                     )}
                   </a>
                   {email && (
-                    <button
-                      type="button"
-                      class="contact-copy"
-                      data-email={email}
-                      hidden
-                    >
-                      {profile.contact.copyLabel}
-                    </button>
+                    <>
+                      <button
+                        type="button"
+                        class="contact-copy"
+                        data-email={email}
+                        aria-label={profile.contact.copyLabel}
+                        hidden
+                      >
+                        <span class="copy-idle" aria-hidden="true">
+                          {profile.contact.copyLabel}
+                        </span>
+                        <span class="copy-success" aria-hidden="true">
+                          {profile.contact.copiedLabel}
+                        </span>
+                        <span class="copy-failure" aria-hidden="true">
+                          {profile.contact.copyFailedLabel}
+                        </span>
+                      </button>
+                      <p
+                        class="contact-status"
+                        role="status"
+                        data-success={profile.contact.copySuccess}
+                        data-failure={profile.contact.copyFailure}
+                      ></p>
+                    </>
                   )}
                 </div>
               );
             })}
-            <p
-              class="contact-status"
-              role="status"
-              data-success={profile.contact.copySuccess}
-              data-failure={profile.contact.copyFailure}
-            ></p>
           </div>
         </div>
       </section>
@@ -355,21 +366,45 @@ const person = JSON.stringify({
       button.disabled = false;
     }
 
-    const copyStatus = document.querySelector<HTMLElement>(".contact-status");
-    if (copyStatus && navigator.clipboard?.writeText) {
+    if (navigator.clipboard?.writeText) {
       const copyButtons =
         document.querySelectorAll<HTMLButtonElement>(".contact-copy");
       for (const copyButton of copyButtons) {
         const email = copyButton.dataset.email;
-        if (!email) continue;
+        const copyStatus =
+          copyButton.parentElement?.querySelector<HTMLElement>(
+            ".contact-status",
+          );
+        if (!email || !copyStatus) continue;
+
+        let latestAttempt = 0;
+        let announceTimer: number | undefined;
+        let resetTimer: number | undefined;
         copyButton.hidden = false;
         copyButton.addEventListener("click", async () => {
+          const attempt = ++latestAttempt;
+          window.clearTimeout(announceTimer);
+          copyStatus.textContent = "";
+
+          let state: "success" | "failure";
           try {
             await navigator.clipboard.writeText(email);
-            copyStatus.textContent = copyStatus.dataset.success ?? "";
+            state = "success";
           } catch {
-            copyStatus.textContent = copyStatus.dataset.failure ?? "";
+            state = "failure";
           }
+
+          // 较早的写入即使稍后完成，也不能覆盖最近一次点击的反馈。
+          if (attempt !== latestAttempt) return;
+          window.clearTimeout(resetTimer);
+          copyButton.dataset.copyState = state;
+          announceTimer = window.setTimeout(() => {
+            copyStatus.textContent = copyStatus.dataset[state] ?? "";
+          }, 80);
+          resetTimer = window.setTimeout(() => {
+            delete copyButton.dataset.copyState;
+            copyStatus.textContent = "";
+          }, 2500);
         });
       }
     }
