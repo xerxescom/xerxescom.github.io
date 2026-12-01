@@ -57,7 +57,14 @@ type Profile = {
   projects: Project[];
   skillsSection: { title: string };
   skills: { title: string; items: string[] }[];
-  contact: { title: string; description: string; links: ProfileLink[] };
+  contact: {
+    title: string;
+    description: string;
+    links: ProfileLink[];
+    copyLabel: string;
+    copySuccess: string;
+    copyFailure: string;
+  };
   notFound: { title: string; description: string; home: string };
   footer: string;
   shareImage: string;
@@ -225,6 +232,9 @@ export const profile: Profile = {
   contact: {
     title: "联系我",
     description: "欢迎发邮件联系，也可以在 GitHub 上交流项目。",
+    copyLabel: "复制邮箱",
+    copySuccess: "邮箱已复制",
+    copyFailure: "未能自动复制，请手动复制邮箱地址。",
     links: [
       { label: "a1182755839@gmail.com", href: "mailto:a1182755839@gmail.com" },
       { label: "GitHub · xerxescom", href: "https://github.com/xerxescom" },

@@ -255,25 +255,48 @@ const person = JSON.stringify({
           <div class="contact-links">
             {profile.contact.links.map((link) => {
               const external = /^https?:\/\//.test(link.href);
+              const email = link.href.startsWith("mailto:")
+                ? link.href.slice("mailto:".length).split("?")[0]
+                : "";
               return (
-                <a
-                  class="button primary"
-                  href={link.href}
-                  target={external ? "_blank" : undefined}
-                  rel={external ? "noopener noreferrer" : undefined}
-                  aria-label={
-                    external ? link.label + profile.actions.external : undefined
-                  }
-                >
-                  {link.label}
-                  {external && (
-                    <span class="external-mark" aria-hidden="true">
-                      ↗
-                    </span>
+                <div class="contact-method">
+                  <a
+                    class:list={["button", email ? "primary" : "secondary"]}
+                    href={link.href}
+                    target={external ? "_blank" : undefined}
+                    rel={external ? "noopener noreferrer" : undefined}
+                    aria-label={
+                      external
+                        ? link.label + profile.actions.external
+                        : undefined
+                    }
+                  >
+                    {link.label}
+                    {external && (
+                      <span class="external-mark" aria-hidden="true">
+                        ↗
+                      </span>
+                    )}
+                  </a>
+                  {email && (
+                    <button
+                      type="button"
+                      class="contact-copy"
+                      data-email={email}
+                      hidden
+                    >
+                      {profile.contact.copyLabel}
+                    </button>
                   )}
-                </a>
+                </div>
               );
             })}
+            <p
+              class="contact-status"
+              role="status"
+              data-success={profile.contact.copySuccess}
+              data-failure={profile.contact.copyFailure}
+            ></p>
           </div>
         </div>
       </section>
@@ -287,6 +310,7 @@ const person = JSON.stringify({
   </footer>
   <script>
     import { darkQuery, themeColors, themeStorageKey } from "../data/theme";
+    import { trackSectionNavigation } from "../scripts/section-navigation";
 
     const button = document.querySelector<HTMLButtonElement>(".theme-button");
     const system = matchMedia(darkQuery);
@@ -294,7 +318,9 @@ const person = JSON.stringify({
 
     if (button) {
       const { labelLight, labelDark } = button.dataset;
-      const metas = document.querySelectorAll('meta[name="theme-color"]');
+      const metas = document.querySelectorAll<HTMLMetaElement>(
+        'meta[name="theme-color"]',
+      );
       const themeIsDark = () =>
         page.dataset.theme ? page.dataset.theme === "dark" : system.matches;
       const updateThemeControl = () => {
@@ -310,54 +336,45 @@ const person = JSON.stringify({
       system.addEventListener?.("change", updateThemeControl);
       button.addEventListener("click", () => {
         const theme = themeIsDark() ? "light" : "dark";
-        page.dataset.theme = theme;
+        const followsSystem = theme === (system.matches ? "dark" : "light");
+        if (followsSystem) {
+          delete page.dataset.theme;
+        } else {
+          page.dataset.theme = theme;
+        }
         for (const meta of metas) {
-          meta.setAttribute("content", themeColors[theme]);
+          const mediaTheme = meta.media === darkQuery ? "dark" : "light";
+          meta.content = themeColors[followsSystem ? mediaTheme : theme];
         }
         try {
-          localStorage.setItem(themeStorageKey, theme);
+          if (followsSystem) localStorage.removeItem(themeStorageKey);
+          else localStorage.setItem(themeStorageKey, theme);
         } catch {}
         updateThemeControl();
       });
       button.disabled = false;
     }
 
-    const header = document.querySelector<HTMLElement>(".site-header");
-    const navItems = Array.from(
-      header?.querySelectorAll<HTMLAnchorElement>('nav a[href^="#"]') ?? [],
-      (link) => ({
-        link,
-        section: document.getElementById(link.hash.slice(1)),
-      }),
-    ).reverse();
-
-    if (header && navItems.length > 0) {
-      let pending = false;
-      const queueUpdate = () => {
-        if (pending) return;
-        pending = true;
-        requestAnimationFrame(() => {
-          pending = false;
-          const marker = header.getBoundingClientRect().bottom + 64;
-          const last = navItems[0];
-          const atBottom =
-            window.scrollY + window.innerHeight >= page.scrollHeight - 2;
-          const active = atBottom
-            ? last
-            : navItems.find(
-                ({ section }) =>
-                  section && section.getBoundingClientRect().top <= marker,
-              );
-          for (const item of navItems) {
-            if (item === active)
-              item.link.setAttribute("aria-current", "location");
-            else item.link.removeAttribute("aria-current");
+    const copyStatus = document.querySelector<HTMLElement>(".contact-status");
+    if (copyStatus && navigator.clipboard?.writeText) {
+      const copyButtons =
+        document.querySelectorAll<HTMLButtonElement>(".contact-copy");
+      for (const copyButton of copyButtons) {
+        const email = copyButton.dataset.email;
+        if (!email) continue;
+        copyButton.hidden = false;
+        copyButton.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(email);
+            copyStatus.textContent = copyStatus.dataset.success ?? "";
+          } catch {
+            copyStatus.textContent = copyStatus.dataset.failure ?? "";
           }
         });
-      };
-      window.addEventListener("scroll", queueUpdate, { passive: true });
-      window.addEventListener("resize", queueUpdate);
-      queueUpdate();
+      }
     }
+
+    const header = document.querySelector<HTMLElement>(".site-header");
+    if (header) trackSectionNavigation(header);
   </script>
 </BaseLayout>
