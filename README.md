@@ -1,0 +1,35 @@
+# Xerxes 个人主页
+
+使用 Astro 和 Tailwind CSS 构建的中文单页网站，部署产物为静态文件。
+
+## 本地开发
+
+使用 Node.js 24（本地验证版本见 `.node-version`）。
+
+```bash
+npm ci
+npm run dev
+npm run format:check
+npm run build
+npm run preview
+```
+
+生产文件位于 `dist/`。改动后可用 `npm run format` 自动格式化。
+
+## 更新内容
+
+编辑 `src/data/profile.ts` 可更新个人介绍、项目、技术栈和公开联系方式。项目可填写 `source` 和 `demo`，没有地址时相应链接不会出现。邮箱可用 `mailto:` 地址加入 `contact.links`。头像、图标和分享预览图位于 `public/`。
+
+公开项目来自 GitHub 账号 `xerxescom`。添加内容时，仅使用可公开发布的资料及已经可访问的链接。
+
+## Cloudflare Pages
+
+将独立公开仓库 `xerxes-homepage` 接入 Cloudflare Pages 的 Git 集成。生产分支选 `main`，构建命令填 `npm run build`，输出目录填 `dist`，设置 `NODE_VERSION=24`。将 `SITE_URL` 设为实际生产地址，供 canonical 和 Open Graph 使用。首次部署后若才确定 `pages.dev` 地址，补设 `SITE_URL` 并重新部署一次。以后推送 `main` 即可更新。
+
+[Cloudflare Pages Git 集成说明](https://developers.cloudflare.com/pages/get-started/git-integration/)
+
+## GitHub Pages
+
+使用独立公开仓库 `xerxescom.github.io`，在仓库的 Settings → Pages 把来源设为 GitHub Actions。推送 `main` 或在 Actions 手动运行「发布 GitHub Pages」。工作流会设置分享网址并发布到 `https://xerxescom.github.io`。
+
+[Astro 的 GitHub Pages 部署说明](https://docs.astro.build/en/guides/deploy/github/)

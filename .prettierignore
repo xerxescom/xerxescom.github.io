@@ -1,0 +1,4 @@
+/dist
+/.astro
+/.npm-cache
+/package-lock.json
