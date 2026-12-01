@@ -2,6 +2,8 @@
 import { profile } from "../data/profile";
 import "../styles/global.css";
 
+const featuredProject = profile.featured.project;
+const visibleProjects = profile.projects.filter((project) => !project.hidden);
 const url = Astro.site ? new URL("/", Astro.site) : undefined;
 const shareImage = url ? new URL(profile.shareImage, url) : profile.shareImage;
 ---
@@ -12,7 +14,7 @@ const shareImage = url ? new URL(profile.shareImage, url) : profile.shareImage;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={profile.description} />
-    <meta name="theme-color" content="#f7f4ee" />
+    <meta name="theme-color" content="#f1f3f0" />
     <title>{profile.title}</title>
     <link rel="icon" type="image/png" href="/favicon.png" />
     {url && <link rel="canonical" href={url} />}
@@ -94,83 +96,130 @@ const shareImage = url ? new URL(profile.shareImage, url) : profile.shareImage;
     </header>
     <main id="main" tabindex="-1">
       <div class="shell">
-        <section class="hero grid items-center" aria-labelledby="hero-title">
-          <div class="hero-copy enter">
-            <div class="identity flex items-center">
-              <img src={profile.avatar} alt="" width="40" height="40" />
-              <span>{profile.role}</span>
-            </div>
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="identity">{profile.role}</p>
             <h1 id="hero-title">
-              {profile.headline[0]}
-              <br />
-              <strong>{profile.headline[1]}</strong>
+              {profile.name}
+              <span>.</span>
             </h1>
-            <p>{profile.intro}</p>
-            <ul class="tags hero-tags flex flex-wrap" aria-label="关注方向">
-              {profile.tags.map((tag) => (
-                <li>{tag}</li>
-              ))}
-            </ul>
-            <div class="hero-actions flex flex-wrap items-center">
-              <a class="button primary" href="#projects">
-                {profile.actions.projects}
-              </a>
-              <a class="button secondary" href="#contact">
-                {profile.actions.contact}
+            <p class="hero-intro">{profile.intro}</p>
+            <div class="hero-actions">
+              <a class="button primary" href="#fundpilot">
+                看代表项目 <span aria-hidden="true">↓</span>
               </a>
               <a class="text-link" href={profile.github}>
-                {profile.actions.github}
-                <span class="arrow" aria-hidden="true">
-                  ↗
-                </span>
+                GitHub <span aria-hidden="true">↗</span>
               </a>
             </div>
           </div>
-          <div class="hero-art enter" aria-hidden="true">
-            <div class="window">
-              <div class="window-bar">
-                <div class="window-file">
-                  <span class="window-status" aria-hidden="true"></span>
-                  <span class="window-filename">
-                    {profile.preview.filename}
+          <figure class="project-figure">
+            <figcaption>
+              <span>{featuredProject.name}</span>
+              <span>系统流程</span>
+            </figcaption>
+            <ol class="flow">
+              {profile.featured.workflow.map((step, index) => (
+                <li>
+                  <span class="flow-number" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
                   </span>
-                </div>
-                <span class="window-lang">Python</span>
-              </div>
-              <div class="window-body">
-                <div class="code-line">
-                  <span class="code-key">def</span>{" "}
-                  <span class="code-method">profile</span>():
-                </div>
-                <div class="code-line indent">
-                  <span class="code-key">return</span> &lbrace;
-                </div>
-                <div class="code-line indent-2">
-                  <span class="code-string">"name"</span>:{" "}
-                  <span class="code-string">"{profile.name}"</span>,
-                </div>
-                <div class="code-line indent-2">
-                  <span class="code-string">"focus"</span>: [
-                </div>
-                {profile.preview.focus.map((focus) => (
-                  <div class="code-line indent-3">
-                    <span class="code-string">"{focus}"</span>,
+                  <div>
+                    <strong>{step.title}</strong>
+                    <span>{step.detail}</span>
                   </div>
-                ))}
-                <div class="code-line indent-2">],</div>
-                <div class="code-line indent">&rbrace;</div>
-              </div>
-              <div class="window-footer">
-                {profile.preview.tags.map((tag) => (
-                  <span>{tag}</span>
-                ))}
+                </li>
+              ))}
+            </ol>
+            <a class="figure-link" href="#fundpilot">
+              查看 {featuredProject.name} 案例 <span aria-hidden="true">↘</span>
+            </a>
+          </figure>
+        </section>
+        <section class="section" id="projects" aria-labelledby="projects-title">
+          <div class="section-heading">
+            <h2 id="projects-title">{profile.projectsSection.title}</h2>
+          </div>
+          <article class="project-featured" id="fundpilot">
+            <div>
+              <p class="project-category">{featuredProject.category}</p>
+              <h3>{featuredProject.name}</h3>
+              <p class="project-description">{featuredProject.description}</p>
+              <div class="project-links">
+                {featuredProject.source && (
+                  <a
+                    class="text-link"
+                    href={featuredProject.source}
+                    aria-label={`${featuredProject.name} · ${profile.actions.source}`}
+                  >
+                    {profile.actions.source} <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+                {featuredProject.demo && (
+                  <a
+                    class="text-link"
+                    href={featuredProject.demo}
+                    aria-label={`${featuredProject.name} · ${profile.actions.demo}`}
+                  >
+                    {profile.actions.demo} <span aria-hidden="true">↗</span>
+                  </a>
+                )}
               </div>
             </div>
+            <dl class="case-details">
+              <div>
+                <dt>负责范围</dt>
+                <dd>{profile.featured.responsibility}</dd>
+              </div>
+              <div>
+                <dt>技术栈</dt>
+                <dd>{featuredProject.tech.join(" / ")}</dd>
+              </div>
+            </dl>
+          </article>
+          <div class="project-list">
+            {visibleProjects.map((project) => (
+              <article class="project">
+                <div>
+                  <p class="project-category">{project.category}</p>
+                  <h3>{project.name}</h3>
+                </div>
+                <div>
+                  <p class="project-description">{project.description}</p>
+                  <p class="project-tech">{project.tech.join(" / ")}</p>
+                  <div class="project-links">
+                    {project.source && (
+                      <a
+                        class="text-link"
+                        href={project.source}
+                        aria-label={`${project.name} · ${profile.actions.source}`}
+                      >
+                        {profile.actions.source}{" "}
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    )}
+                    {project.npm && (
+                      <a class="text-link" href={project.npm}>
+                        在 npm 查看 <span aria-hidden="true">↗</span>
+                      </a>
+                    )}
+                    {project.demo && (
+                      <a
+                        class="text-link"
+                        href={project.demo}
+                        aria-label={`${project.name} · ${profile.actions.demo}`}
+                      >
+                        {profile.actions.demo} <span aria-hidden="true">↗</span>
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            ))}
           </div>
         </section>
         <section class="section about" id="about">
           <div class="section-heading">
-            <p class="kicker">{profile.about.label}</p>
             <h2>{profile.about.title}</h2>
           </div>
           <div class="about-copy">
@@ -185,17 +234,13 @@ const shareImage = url ? new URL(profile.shareImage, url) : profile.shareImage;
           aria-labelledby="experience-title"
         >
           <div class="section-heading">
-            <p class="kicker">{profile.experience.label}</p>
             <h2 id="experience-title">{profile.experience.title}</h2>
           </div>
           <div class="experience-list">
-            {profile.experience.entries.map((entry, index) => (
+            {profile.experience.entries.map((entry) => (
               <article class="experience-entry">
                 <div>
                   <div class="experience-meta">
-                    <span class="experience-index" aria-hidden="true">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
                     <p class="project-category">{entry.context}</p>
                   </div>
                   <h3>{entry.title}</h3>
@@ -203,62 +248,12 @@ const shareImage = url ? new URL(profile.shareImage, url) : profile.shareImage;
                 <div class="experience-copy">
                   <p>{entry.summary}</p>
                   <p>{entry.detail}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-        <section class="section" id="projects">
-          <div class="section-heading">
-            <p class="kicker">{profile.projectsSection.label}</p>
-            <h2>{profile.projectsSection.title}</h2>
-            <p class="section-description">
-              {profile.projectsSection.description}
-            </p>
-          </div>
-          <div class="project-grid grid md:grid-cols-2">
-            {profile.projects.map((project, index) => (
-              <article
-                class:list={[
-                  "project",
-                  index === 0 && "project-featured md:col-span-2",
-                ]}
-              >
-                <div class="project-meta">
-                  <p class="project-category">{project.category}</p>
-                  {index === 0 && <span class="featured-badge">精选</span>}
-                </div>
-                <h3>{project.name}</h3>
-                <p class="project-description">{project.description}</p>
-                <ul class="tags flex flex-wrap" aria-label="项目技术">
-                  {project.tech.map((tag) => (
-                    <li>{tag}</li>
-                  ))}
-                </ul>
-                <div class="project-links flex flex-wrap">
-                  {project.source && (
-                    <a
-                      class="text-link"
-                      href={project.source}
-                      aria-label={`${project.name} · ${profile.actions.source}`}
-                    >
-                      {profile.actions.source}
-                      <span class="arrow" aria-hidden="true">
-                        ↗
-                      </span>
-                    </a>
-                  )}
-                  {project.demo && (
-                    <a
-                      class="text-link"
-                      href={project.demo}
-                      aria-label={`${project.name} · ${profile.actions.demo}`}
-                    >
-                      {profile.actions.demo}
-                      <span class="arrow" aria-hidden="true">
-                        ↗
-                      </span>
-                    </a>
+                  {entry.link && (
+                    <div class="project-links">
+                      <a class="text-link" href={entry.link.href}>
+                        {entry.link.label} <span aria-hidden="true">↗</span>
+                      </a>
+                    </div>
                   )}
                 </div>
               </article>
@@ -267,14 +262,13 @@ const shareImage = url ? new URL(profile.shareImage, url) : profile.shareImage;
         </section>
         <section class="section" id="skills">
           <div class="section-heading">
-            <p class="kicker">{profile.skillsSection.label}</p>
             <h2>{profile.skillsSection.title}</h2>
           </div>
-          <div class="skill-grid grid sm:grid-cols-2 lg:grid-cols-4">
+          <div class="skill-grid">
             {profile.skills.map((group) => (
               <div class="skill">
                 <h3>{group.title}</h3>
-                <ul class="tags flex flex-wrap">
+                <ul class="skill-items">
                   {group.items.map((item) => (
                     <li>{item}</li>
                   ))}
@@ -286,7 +280,6 @@ const shareImage = url ? new URL(profile.shareImage, url) : profile.shareImage;
         <section class="section contact" id="contact">
           <div class="contact-inner flex flex-wrap items-center justify-between">
             <div class="section-heading">
-              <p class="kicker">{profile.contact.label}</p>
               <h2>{profile.contact.title}</h2>
               <p class="section-description">{profile.contact.description}</p>
             </div>
@@ -324,7 +317,7 @@ const shareImage = url ? new URL(profile.shareImage, url) : profile.shareImage;
         button?.setAttribute("aria-pressed", String(dark));
         document
           .querySelector('meta[name="theme-color"]')
-          ?.setAttribute("content", dark ? "#141210" : "#f7f4ee");
+          ?.setAttribute("content", dark ? "#171d1f" : "#f1f3f0");
       }
 
       if (button) {

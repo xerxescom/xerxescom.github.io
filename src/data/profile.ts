@@ -6,6 +6,8 @@ type Project = {
   tech: string[];
   source?: string;
   demo?: string;
+  npm?: string;
+  hidden?: boolean;
 };
 
 export const profile = {
@@ -16,44 +18,50 @@ export const profile = {
   description:
     "Xerxes 的个人主页，介绍 Python 后端、异步任务调度、数据处理和 AI 应用交付经历，以及个人开源项目。",
   role: "Python 后端 · AI 应用",
-  headline: ["你好，我是", "Xerxes."],
   intro:
-    "我做 Python 后端开发，处理过异步任务调度、文档解析和模型服务落地，也独立交付过本地 AI 工具和移动应用。",
-  tags: ["Python", "FastAPI", "数据处理", "AI 应用"],
+    "主要从事 Python 后端开发，具备异步任务调度、文档解析和模型服务部署经验。曾独立交付本地 AI 工具与移动应用。",
   avatar: "/avatar.png",
   github: "https://github.com/xerxescom",
   nav: [
+    { label: "项目", href: "#projects" },
     { label: "关于我", href: "#about" },
     { label: "经历", href: "#experience" },
-    { label: "项目", href: "#projects" },
+
     { label: "技术栈", href: "#skills" },
     { label: "联系", href: "#contact" },
   ],
   actions: {
-    projects: "查看项目",
-    contact: "联系我",
-    github: "GitHub",
     source: "查看源码",
     demo: "查看演示",
     skip: "跳到正文",
     theme: "切换深浅色主题",
     top: "返回顶部",
   },
-  preview: {
-    filename: "profile.py",
-    focus: ["后端工程", "数据处理", "AI 应用"],
-    tags: ["FastAPI", "Redis", "Ollama"],
+  featured: {
+    project: {
+      name: "FundPilot",
+      category: "全栈应用",
+      description:
+        "独立设计并实现本地投研工作台，集成净值同步、规则评分、持仓诊断和任务中心。将结构化指标与风险标签交给 Ollama 生成简报。",
+      tech: ["FastAPI", "PostgreSQL", "Vue 3", "ECharts", "Ollama"],
+      source: "https://github.com/xerxescom/FundPilot",
+    } satisfies Project as Project,
+    responsibility:
+      "独立设计并实现全栈应用，覆盖数据同步、评分、任务中心和简报。",
+    workflow: [
+      { title: "同步数据", detail: "基金净值与持仓数据" },
+      { title: "计算与诊断", detail: "结构化指标、规则评分与风险标签" },
+      { title: "生成简报", detail: "Ollama 根据指标和标签生成摘要" },
+    ],
   },
   about: {
-    label: "ABOUT",
     title: "关于我",
     paragraphs: [
-      "我有计算机科学与技术本科背景，做过 Python 接口服务、数据处理和生产环境维护。日常工作从接口与数据建模延伸到任务调度、日志排查和部署。",
-      "我也用 AI 编程工具协作开发，通过项目规范、人工代码审查和测试验证改动。做移动应用时，我把构建、真机验证和发布检查纳入迭代流程。",
+      "2015 至 2019 年攻读计算机科学与技术专业本科。2019 至 2026 年间从事 Python 后端开发与数据处理，工作涉及接口设计、数据建模、异步任务调度及生产环境部署与维护。",
+      "曾独立交付本地 AI 工具与移动应用。使用 AI 辅助开发时，依据项目规范开展人工代码审查和测试。移动应用的交付流程包括构建验证、真机测试与发布检查。",
     ],
   },
   experience: {
-    label: "EXPERIENCE",
     title: "工程经历",
     entries: [
       {
@@ -82,6 +90,10 @@ export const profile = {
       },
       {
         title: "HarmonyOS 离线阅读器",
+        link: {
+          label: "在华为应用市场查看",
+          href: "https://appgallery.huawei.com/app/detail?id=qingdu.xerxes.app",
+        },
         context: "个人独立交付",
         summary:
           "用 ArkTS 和 ArkUI 开发原生 TXT 阅读器，支持多编码导入、章节识别、全文搜索、书签和阅读进度恢复。",
@@ -91,19 +103,9 @@ export const profile = {
     ],
   },
   projectsSection: {
-    label: "PROJECTS",
     title: "精选项目",
-    description: "从全栈应用到开发者工具，这些项目都提供公开源码。",
   },
   projects: [
-    {
-      name: "FundPilot",
-      category: "全栈应用",
-      description:
-        "独立设计并实现本地投研工作台，集成净值同步、规则评分、持仓诊断和任务中心。将结构化指标与风险标签交给 Ollama 生成简报。",
-      tech: ["FastAPI", "PostgreSQL", "Vue 3", "ECharts", "Ollama"],
-      source: "https://github.com/xerxescom/FundPilot",
-    },
     {
       name: "朱砂",
       category: "开源桌面主题",
@@ -111,6 +113,7 @@ export const profile = {
         "为 DeepSeek Harness 开发深浅双色主题，优化长对话、代码块和表格。在构建时校验配色对比度，并用冒烟检查覆盖主题切换和偏好迁移。",
       tech: ["JavaScript", "CSS", "Electron"],
       source: "https://github.com/xerxescom/dsh-theme-cinnabar",
+      npm: "https://www.npmjs.com/package/dsh-theme-cinnabar",
     },
     {
       name: "LocalPilot",
@@ -130,6 +133,7 @@ export const profile = {
     },
     {
       name: "FastAPI Learning Lab",
+      hidden: true,
       category: "后端学习实验室",
       description:
         "用可运行的示例和中文文档练习 FastAPI，涵盖类型校验、依赖注入、数据库、鉴权、测试和部署。",
@@ -137,7 +141,7 @@ export const profile = {
       source: "https://github.com/xerxescom/fastapi-learning-lab",
     },
   ] satisfies Project[] as Project[],
-  skillsSection: { label: "TOOLKIT", title: "技术栈" },
+  skillsSection: { title: "技术栈" },
   skills: [
     {
       title: "后端与调度",
@@ -157,7 +161,6 @@ export const profile = {
     },
   ],
   contact: {
-    label: "CONTACT",
     title: "联系我",
     description: "欢迎在 GitHub 上交流项目、工具和实现思路。",
     links: [
