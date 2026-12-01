@@ -1,5 +1,5 @@
 type ProfileLink = { label: string; href: string };
-type Project = {
+export type Project = {
   name: string;
   category: string;
   description: string;
@@ -7,12 +7,65 @@ type Project = {
   source?: string;
   demo?: string;
   npm?: string;
+  store?: string;
   hidden?: boolean;
 };
 
-export const profile = {
+type Profile = {
+  name: string;
+  language: string;
+  title: string;
+  description: string;
+  role: string;
+  intro: string;
+  github: string;
+  navigationLabel: string;
+  nav: ProfileLink[];
+  actions: {
+    source: string;
+    demo: string;
+    npm: string;
+    store: string;
+    skip: string;
+    themeLight: string;
+    themeDark: string;
+    top: string;
+    external: string;
+  };
+  featured: {
+    slug: string;
+    project: Project & { source: string };
+    sourceLabel: string;
+    caseLabel: string;
+    workflowLabel: string;
+    responsibility: string;
+    tradeoff: string;
+    detailLabels: { responsibility: string; tradeoff: string; tech: string };
+    workflow: { title: string; detail: string }[];
+  };
+  about: { title: string; paragraphs: string[] };
+  experience: {
+    title: string;
+    entries: {
+      title: string;
+      context: string;
+      summary: string;
+      detail: string;
+    }[];
+  };
+  projectsSection: { title: string };
+  projects: Project[];
+  skillsSection: { title: string };
+  skills: { title: string; items: string[] }[];
+  contact: { title: string; description: string; links: ProfileLink[] };
+  notFound: { title: string; description: string; home: string };
+  footer: string;
+  shareImage: string;
+  shareAlt: string;
+};
+
+export const profile: Profile = {
   name: "Xerxes",
-  handle: "xerxescom",
   language: "zh-CN",
   title: "Xerxes · Python 后端与 AI 工具",
   description:
@@ -20,34 +73,47 @@ export const profile = {
   role: "Python 后端 · AI 应用",
   intro:
     "主要从事 Python 后端开发，具备异步任务调度、文档解析和模型服务部署经验。曾独立交付本地 AI 工具与移动应用。",
-  avatar: "/avatar.png",
   github: "https://github.com/xerxescom",
+  navigationLabel: "主导航",
   nav: [
     { label: "项目", href: "#projects" },
     { label: "关于我", href: "#about" },
     { label: "经历", href: "#experience" },
-
     { label: "技术栈", href: "#skills" },
     { label: "联系", href: "#contact" },
   ],
   actions: {
     source: "查看源码",
     demo: "查看演示",
+    npm: "在 npm 查看",
+    store: "在华为应用市场查看",
     skip: "跳到正文",
-    theme: "切换深浅色主题",
+    themeLight: "切换到浅色主题",
+    themeDark: "切换到深色主题",
     top: "返回顶部",
+    external: "（新标签页）",
   },
   featured: {
+    slug: "fundpilot",
     project: {
       name: "FundPilot",
       category: "全栈应用",
       description:
-        "独立设计并实现本地投研工作台，集成净值同步、规则评分、持仓诊断和任务中心。将结构化指标与风险标签交给 Ollama 生成简报。",
+        "净值、持仓与风险提醒分散时，回看组合变化需要反复切换工具。FundPilot 把这些信息和任务历史汇集在一个本地工作台。",
       tech: ["FastAPI", "PostgreSQL", "Vue 3", "ECharts", "Ollama"],
       source: "https://github.com/xerxescom/FundPilot",
-    } satisfies Project as Project,
-    responsibility:
-      "独立设计并实现全栈应用，覆盖数据同步、评分、任务中心和简报。",
+    },
+    sourceLabel: "查看 FundPilot 源码",
+    caseLabel: "阅读项目案例",
+    workflowLabel: "系统流程",
+    responsibility: "独立完成系统设计、前后端实现、任务状态记录与本地部署。",
+    tradeoff:
+      "用可复核的规则计算指标和风险标签，由模型根据结构化结果生成简报。模型不可用时，仍可查看规则生成的摘要。",
+    detailLabels: {
+      responsibility: "负责范围",
+      tradeoff: "工程取舍",
+      tech: "技术栈",
+    },
     workflow: [
       { title: "同步数据", detail: "基金净值与持仓数据" },
       { title: "计算与诊断", detail: "结构化指标、规则评分与风险标签" },
@@ -57,7 +123,7 @@ export const profile = {
   about: {
     title: "关于我",
     paragraphs: [
-      "2015 至 2019 年攻读计算机科学与技术专业本科。2019 至 2026 年间从事 Python 后端开发与数据处理，工作涉及接口设计、数据建模、异步任务调度及生产环境部署与维护。",
+      "计算机科学与技术本科毕业。2019 年起从事 Python 后端开发与数据处理，工作涉及接口设计、数据建模、异步任务调度及生产环境部署与维护。",
       "曾独立交付本地 AI 工具与移动应用。使用 AI 辅助开发时，依据项目规范开展人工代码审查和测试。移动应用的交付流程包括构建验证、真机测试与发布检查。",
     ],
   },
@@ -88,24 +154,20 @@ export const profile = {
         detail:
           "参与 Docker 容器化部署与现场联调，排查环境依赖、服务日志和接口问题，验证版本交付。",
       },
-      {
-        title: "HarmonyOS 离线阅读器",
-        link: {
-          label: "在华为应用市场查看",
-          href: "https://appgallery.huawei.com/app/detail?id=qingdu.xerxes.app",
-        },
-        context: "个人独立交付",
-        summary:
-          "用 ArkTS 和 ArkUI 开发原生 TXT 阅读器，支持多编码导入、章节识别、全文搜索、书签和阅读进度恢复。",
-        detail:
-          "负责需求、架构、代码审查、真机测试和发布，完成应用市场上架。文件和阅读数据在设备本地处理。",
-      },
     ],
   },
   projectsSection: {
     title: "精选项目",
   },
   projects: [
+    {
+      name: "HarmonyOS 离线阅读器",
+      category: "个人独立交付",
+      description:
+        "独立开发并上架的原生 TXT 阅读器，支持多编码导入、章节识别、全文搜索与进度恢复。文件和阅读数据在设备本地处理。",
+      tech: ["HarmonyOS", "ArkTS", "ArkUI"],
+      store: "https://appgallery.huawei.com/app/detail?id=qingdu.xerxes.app",
+    },
     {
       name: "朱砂",
       category: "开源桌面主题",
@@ -140,7 +202,7 @@ export const profile = {
       tech: ["FastAPI", "Pydantic", "Python"],
       source: "https://github.com/xerxescom/fastapi-learning-lab",
     },
-  ] satisfies Project[] as Project[],
+  ],
   skillsSection: { title: "技术栈" },
   skills: [
     {
@@ -165,7 +227,12 @@ export const profile = {
     description: "欢迎在 GitHub 上交流项目、工具和实现思路。",
     links: [
       { label: "GitHub · xerxescom", href: "https://github.com/xerxescom" },
-    ] satisfies ProfileLink[] as ProfileLink[],
+    ],
+  },
+  notFound: {
+    title: "页面未找到",
+    description: "这个地址可能已更改。可以返回主页查看项目和工程经历。",
+    home: "返回主页",
   },
   footer: "Xerxes · 个人主页",
   shareImage: "/social.png",

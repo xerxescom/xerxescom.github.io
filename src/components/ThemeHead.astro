@@ -1,0 +1,29 @@
+---
+import { darkQuery, themeColors } from "../data/theme";
+---
+
+<meta
+  name="theme-color"
+  content={themeColors.light}
+  media="(prefers-color-scheme: light)"
+/>
+<meta name="theme-color" content={themeColors.dark} media={darkQuery} />
+<meta name="color-scheme" content="light dark" />
+<script define:vars={{ darkQuery, themeColors }}>
+  let saved;
+  try {
+    saved = localStorage.getItem("xerxes-theme");
+  } catch {}
+
+  if (saved === "dark" || saved === "light") {
+    document.documentElement.dataset.theme = saved;
+  }
+  const theme =
+    document.documentElement.dataset.theme ||
+    (typeof matchMedia === "function" && matchMedia(darkQuery).matches
+      ? "dark"
+      : "light");
+  document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+    meta.setAttribute("content", themeColors[theme]);
+  });
+</script>

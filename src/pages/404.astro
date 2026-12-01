@@ -1,0 +1,35 @@
+---
+import ThemeHead from "../components/ThemeHead.astro";
+import { profile } from "../data/profile";
+import "../styles/global.css";
+
+const { title, description, home } = profile.notFound;
+---
+
+<!doctype html>
+<html lang={profile.language}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <ThemeHead />
+    <title>{title} · {profile.name}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <main class="shell not-found">
+      <img
+        class="brand-mark"
+        src="/favicon.svg"
+        width="30"
+        height="30"
+        alt=""
+      />
+      <h1>{title}</h1>
+      <p>{description}</p>
+      <a class="button primary" href="/">
+        {home}
+      </a>
+    </main>
+  </body>
+</html>

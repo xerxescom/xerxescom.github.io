@@ -1,0 +1,32 @@
+---
+import { profile, type Project } from "../data/profile";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const { actions } = profile;
+const links = [
+  { href: project.source, label: actions.source },
+  { href: project.npm, label: actions.npm },
+  { href: project.demo, label: actions.demo },
+  { href: project.store, label: actions.store },
+].filter((link) => link.href);
+---
+
+{links.length > 0 && (
+  <div class="project-links">
+    {links.map(({ href, label }) => (
+      <a
+        class="text-link"
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${project.name} · ${label}${actions.external}`}
+      >
+        {label}
+      </a>
+    ))}
+  </div>
+)}

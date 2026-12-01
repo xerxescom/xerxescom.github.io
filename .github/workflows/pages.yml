@@ -21,6 +21,7 @@ jobs:
       - uses: withastro/action@v6
         with:
           node-version: 24
+          build-cmd: npm run check && npm run build
         env:
           SITE_URL: https://${{ github.repository_owner }}.github.io
   deploy:

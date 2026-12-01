@@ -1,8 +1,9 @@
 import { defineConfig } from "astro/config";
-import tailwind from "@tailwindcss/vite";
 
 export default defineConfig({
-  site: process.env.SITE_URL || undefined,
+  site:
+    process.env.SITE_URL ||
+    process.env.CF_PAGES_URL ||
+    "https://xerxescom.github.io",
   output: "static",
-  vite: { plugins: [tailwind()] },
 });

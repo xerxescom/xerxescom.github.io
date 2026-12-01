@@ -1,11 +1,21 @@
 ---
 import { profile } from "../data/profile";
+import ProjectLinks from "../components/ProjectLinks.astro";
+import ThemeHead from "../components/ThemeHead.astro";
 import "../styles/global.css";
 
 const featuredProject = profile.featured.project;
 const visibleProjects = profile.projects.filter((project) => !project.hidden);
-const url = Astro.site ? new URL("/", Astro.site) : undefined;
-const shareImage = url ? new URL(profile.shareImage, url) : profile.shareImage;
+const url = new URL("/", Astro.site ?? Astro.url);
+const shareImage = new URL(profile.shareImage, url);
+const person = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  url: url.href,
+  jobTitle: profile.role,
+  sameAs: [profile.github],
+}).replaceAll("<", "\\u003c");
 ---
 
 <!doctype html>
@@ -14,44 +24,42 @@ const shareImage = url ? new URL(profile.shareImage, url) : profile.shareImage;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={profile.description} />
-    <meta name="theme-color" content="#f1f3f0" />
+    <ThemeHead />
     <title>{profile.title}</title>
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    {url && <link rel="canonical" href={url} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={url} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="zh_CN" />
     <meta property="og:title" content={profile.title} />
     <meta property="og:description" content={profile.description} />
-    {url && <meta property="og:url" content={url} />}
+    <meta property="og:url" content={url} />
     <meta property="og:image" content={shareImage} />
     <meta property="og:image:alt" content={profile.shareAlt} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script is:inline>
-      try {
-        const saved = localStorage.getItem("xerxes-theme");
-        if (saved === "dark" || saved === "light")
-          document.documentElement.dataset.theme = saved;
-      } catch {}
-    </script>
+    <script type="application/ld+json" set:html={person}></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">
       {profile.actions.skip}
     </a>
     <header class="site-header">
-      <div class="shell header-inner flex items-center justify-between">
-        <a class="wordmark inline-flex items-center" href="#top">
-          <span class="brand-mark" aria-hidden="true">
-            X
-          </span>
+      <div class="shell header-inner">
+        <a class="wordmark" href="#top">
+          <img
+            class="brand-mark"
+            src="/favicon.svg"
+            width="30"
+            height="30"
+            alt=""
+          />
           <span>
             {profile.name}
             <span class="accent">.</span>
           </span>
         </a>
-        <nav aria-label="主导航">
+        <nav aria-label={profile.navigationLabel}>
           {profile.nav.map((item) => (
             <a href={item.href}>{item.label}</a>
           ))}
@@ -59,8 +67,9 @@ const shareImage = url ? new URL(profile.shareImage, url) : profile.shareImage;
         <button
           type="button"
           class="theme-button"
-          aria-label={profile.actions.theme}
-          aria-pressed="false"
+          aria-label={profile.actions.themeDark}
+          data-label-light={profile.actions.themeLight}
+          data-label-dark={profile.actions.themeDark}
           hidden
         >
           <svg
@@ -105,18 +114,26 @@ const shareImage = url ? new URL(profile.shareImage, url) : profile.shareImage;
             </h1>
             <p class="hero-intro">{profile.intro}</p>
             <div class="hero-actions">
-              <a class="button primary" href="#fundpilot">
-                看代表项目 <span aria-hidden="true">↓</span>
+              <a
+                class="button primary"
+                href={featuredProject.source}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={
+                  profile.featured.sourceLabel + profile.actions.external
+                }
+              >
+                {profile.featured.sourceLabel}
               </a>
-              <a class="text-link" href={profile.github}>
-                GitHub <span aria-hidden="true">↗</span>
+              <a class="text-link" href={`#${profile.featured.slug}`}>
+                {profile.featured.caseLabel}
               </a>
             </div>
           </div>
           <figure class="project-figure">
             <figcaption>
               <span>{featuredProject.name}</span>
-              <span>系统流程</span>
+              <span>{profile.featured.workflowLabel}</span>
             </figcaption>
             <ol class="flow">
               {profile.featured.workflow.map((step, index) => (
@@ -131,48 +148,30 @@ const shareImage = url ? new URL(profile.shareImage, url) : profile.shareImage;
                 </li>
               ))}
             </ol>
-            <a class="figure-link" href="#fundpilot">
-              查看 {featuredProject.name} 案例 <span aria-hidden="true">↘</span>
-            </a>
           </figure>
         </section>
         <section class="section" id="projects" aria-labelledby="projects-title">
           <div class="section-heading">
             <h2 id="projects-title">{profile.projectsSection.title}</h2>
           </div>
-          <article class="project-featured" id="fundpilot">
+          <article class="project-featured" id={profile.featured.slug}>
             <div>
               <p class="project-category">{featuredProject.category}</p>
               <h3>{featuredProject.name}</h3>
               <p class="project-description">{featuredProject.description}</p>
-              <div class="project-links">
-                {featuredProject.source && (
-                  <a
-                    class="text-link"
-                    href={featuredProject.source}
-                    aria-label={`${featuredProject.name} · ${profile.actions.source}`}
-                  >
-                    {profile.actions.source} <span aria-hidden="true">↗</span>
-                  </a>
-                )}
-                {featuredProject.demo && (
-                  <a
-                    class="text-link"
-                    href={featuredProject.demo}
-                    aria-label={`${featuredProject.name} · ${profile.actions.demo}`}
-                  >
-                    {profile.actions.demo} <span aria-hidden="true">↗</span>
-                  </a>
-                )}
-              </div>
+              <ProjectLinks project={featuredProject} />
             </div>
             <dl class="case-details">
               <div>
-                <dt>负责范围</dt>
+                <dt>{profile.featured.detailLabels.responsibility}</dt>
                 <dd>{profile.featured.responsibility}</dd>
               </div>
               <div>
-                <dt>技术栈</dt>
+                <dt>{profile.featured.detailLabels.tradeoff}</dt>
+                <dd>{profile.featured.tradeoff}</dd>
+              </div>
+              <div>
+                <dt>{profile.featured.detailLabels.tech}</dt>
                 <dd>{featuredProject.tech.join(" / ")}</dd>
               </div>
             </dl>
@@ -187,40 +186,15 @@ const shareImage = url ? new URL(profile.shareImage, url) : profile.shareImage;
                 <div>
                   <p class="project-description">{project.description}</p>
                   <p class="project-tech">{project.tech.join(" / ")}</p>
-                  <div class="project-links">
-                    {project.source && (
-                      <a
-                        class="text-link"
-                        href={project.source}
-                        aria-label={`${project.name} · ${profile.actions.source}`}
-                      >
-                        {profile.actions.source}{" "}
-                        <span aria-hidden="true">↗</span>
-                      </a>
-                    )}
-                    {project.npm && (
-                      <a class="text-link" href={project.npm}>
-                        在 npm 查看 <span aria-hidden="true">↗</span>
-                      </a>
-                    )}
-                    {project.demo && (
-                      <a
-                        class="text-link"
-                        href={project.demo}
-                        aria-label={`${project.name} · ${profile.actions.demo}`}
-                      >
-                        {profile.actions.demo} <span aria-hidden="true">↗</span>
-                      </a>
-                    )}
-                  </div>
+                  <ProjectLinks project={project} />
                 </div>
               </article>
             ))}
           </div>
         </section>
-        <section class="section about" id="about">
+        <section class="section about" id="about" aria-labelledby="about-title">
           <div class="section-heading">
-            <h2>{profile.about.title}</h2>
+            <h2 id="about-title">{profile.about.title}</h2>
           </div>
           <div class="about-copy">
             {profile.about.paragraphs.map((paragraph) => (
@@ -240,29 +214,20 @@ const shareImage = url ? new URL(profile.shareImage, url) : profile.shareImage;
             {profile.experience.entries.map((entry) => (
               <article class="experience-entry">
                 <div>
-                  <div class="experience-meta">
-                    <p class="project-category">{entry.context}</p>
-                  </div>
+                  <p class="project-category">{entry.context}</p>
                   <h3>{entry.title}</h3>
                 </div>
                 <div class="experience-copy">
                   <p>{entry.summary}</p>
                   <p>{entry.detail}</p>
-                  {entry.link && (
-                    <div class="project-links">
-                      <a class="text-link" href={entry.link.href}>
-                        {entry.link.label} <span aria-hidden="true">↗</span>
-                      </a>
-                    </div>
-                  )}
                 </div>
               </article>
             ))}
           </div>
         </section>
-        <section class="section" id="skills">
+        <section class="section" id="skills" aria-labelledby="skills-title">
           <div class="section-heading">
-            <h2>{profile.skillsSection.title}</h2>
+            <h2 id="skills-title">{profile.skillsSection.title}</h2>
           </div>
           <div class="skill-grid">
             {profile.skills.map((group) => (
@@ -277,56 +242,79 @@ const shareImage = url ? new URL(profile.shareImage, url) : profile.shareImage;
             ))}
           </div>
         </section>
-        <section class="section contact" id="contact">
-          <div class="contact-inner flex flex-wrap items-center justify-between">
+        <section
+          class="section contact"
+          id="contact"
+          aria-labelledby="contact-title"
+        >
+          <div class="contact-inner">
             <div class="section-heading">
-              <h2>{profile.contact.title}</h2>
+              <h2 id="contact-title">{profile.contact.title}</h2>
               <p class="section-description">{profile.contact.description}</p>
             </div>
-            <div class="flex flex-wrap gap-3">
-              {profile.contact.links.map((link) => (
-                <a class="button primary" href={link.href}>
-                  {link.label}
-                  <span class="arrow" aria-hidden="true">
-                    ↗
-                  </span>
-                </a>
-              ))}
+            <div class="contact-links">
+              {profile.contact.links.map((link) => {
+                const external = /^https?:\/\//.test(link.href);
+                return (
+                  <a
+                    class="button primary"
+                    href={link.href}
+                    target={external ? "_blank" : undefined}
+                    rel={external ? "noopener noreferrer" : undefined}
+                    aria-label={
+                      external
+                        ? link.label + profile.actions.external
+                        : undefined
+                    }
+                  >
+                    {link.label}
+                  </a>
+                );
+              })}
             </div>
           </div>
         </section>
       </div>
     </main>
     <footer class="site-footer">
-      <div class="shell flex flex-wrap items-center justify-between gap-4">
+      <div class="shell footer-inner">
         <span>{profile.footer}</span>
-        <a href="#top">
-          {profile.actions.top} <span aria-hidden="true">↑</span>
-        </a>
+        <a href="#top">{profile.actions.top}</a>
       </div>
     </footer>
     <script>
+      import { darkQuery, themeColors } from "../data/theme";
+
       const button = document.querySelector<HTMLButtonElement>(".theme-button");
-      const system = matchMedia("(prefers-color-scheme: dark)");
+      const system = matchMedia(darkQuery);
       const page = document.documentElement;
 
-      function updateThemeControl() {
-        const dark = page.dataset.theme
-          ? page.dataset.theme === "dark"
-          : system.matches;
-        button?.setAttribute("aria-pressed", String(dark));
-        document
-          .querySelector('meta[name="theme-color"]')
-          ?.setAttribute("content", dark ? "#171d1f" : "#f1f3f0");
-      }
-
       if (button) {
+        const { labelLight, labelDark } = button.dataset;
+        const metas = document.querySelectorAll('meta[name="theme-color"]');
+        const themeIsDark = () =>
+          page.dataset.theme ? page.dataset.theme === "dark" : system.matches;
+        const updateThemeControl = () => {
+          const dark = themeIsDark();
+          button.classList.toggle("is-dark", dark);
+          button.setAttribute(
+            "aria-label",
+            (dark ? labelLight : labelDark) ?? "",
+          );
+          for (const meta of metas) {
+            meta.setAttribute("content", themeColors[dark ? "dark" : "light"]);
+          }
+        };
+
         button.hidden = false;
         updateThemeControl();
-        system.addEventListener("change", updateThemeControl);
+        if (typeof system.addEventListener === "function") {
+          system.addEventListener("change", updateThemeControl);
+        } else {
+          system.addListener(updateThemeControl);
+        }
         button.addEventListener("click", () => {
-          const theme =
-            button.getAttribute("aria-pressed") === "true" ? "light" : "dark";
+          const theme = themeIsDark() ? "light" : "dark";
           page.dataset.theme = theme;
           try {
             localStorage.setItem("xerxes-theme", theme);
