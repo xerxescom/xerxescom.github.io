@@ -384,6 +384,32 @@ nav a:hover,
 .about-copy p + p {
   margin-top: 0.65rem;
 }
+.experience-list {
+  margin-top: 1.65rem;
+  border: 1px solid var(--border);
+  border-radius: 1.15rem;
+  background: var(--surface);
+}
+.experience-entry {
+  display: grid;
+  grid-template-columns: minmax(11rem, 1fr) 2.1fr;
+  gap: 1rem 1.75rem;
+  padding: clamp(1.15rem, 3vw, 1.8rem);
+}
+.experience-entry + .experience-entry {
+  border-top: 1px solid var(--border);
+}
+.experience-entry h3 {
+  margin-top: 0.2rem;
+  font-size: clamp(1.12rem, 2.25vw, 1.4rem);
+  font-weight: 750;
+  line-height: 1.35;
+}
+.experience-copy p + p {
+  margin-top: 0.35rem;
+  color: var(--muted);
+}
+
 .project-grid,
 .skill-grid {
   gap: 1rem;
@@ -497,6 +523,10 @@ nav a:hover,
   .about {
     grid-template-columns: 1fr;
     gap: 0.8rem;
+  }
+  .experience-entry {
+    grid-template-columns: 1fr;
+    gap: 0.55rem;
   }
 }
 @media (prefers-reduced-motion: no-preference) {

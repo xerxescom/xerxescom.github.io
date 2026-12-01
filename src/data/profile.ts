@@ -14,16 +14,17 @@ export const profile = {
   language: "zh-CN",
   title: "Xerxes · Python 后端与 AI 工具",
   description:
-    "Xerxes 的个人主页，记录 Python 后端、本地 AI 与开发者工具项目。",
+    "Xerxes 的个人主页，介绍 Python 后端、异步任务调度、数据处理和 AI 应用交付经历，以及个人开源项目。",
   role: "Python 后端 · AI 应用",
   headline: ["你好，我是", "Xerxes."],
   intro:
-    "我关注 Python 后端、本地 AI 与开发者工具。这里收录了我做过的实验和能够直接运行的项目。",
-  tags: ["Python", "FastAPI", "本地 AI"],
+    "我做 Python 后端开发，处理过异步任务调度、文档解析和模型服务落地，也独立交付过本地 AI 工具和移动应用。",
+  tags: ["Python", "FastAPI", "数据处理", "AI 应用"],
   avatar: "/avatar.png",
   github: "https://github.com/xerxescom",
   nav: [
     { label: "关于我", href: "#about" },
+    { label: "经历", href: "#experience" },
     { label: "项目", href: "#projects" },
     { label: "技术栈", href: "#skills" },
     { label: "联系", href: "#contact" },
@@ -40,23 +41,77 @@ export const profile = {
   },
   preview: {
     filename: "profile.py",
-    focus: ["后端工程", "本地 AI", "开发者工具"],
-    tags: ["FastAPI", "LangGraph", "PyTorch"],
+    focus: ["后端工程", "数据处理", "AI 应用"],
+    tags: ["FastAPI", "Redis", "Ollama"],
   },
   about: {
     label: "ABOUT",
     title: "关于我",
     paragraphs: [
-      "我喜欢通过做小工具和可运行的示例来理解技术。后端方面，我关注 API、数据校验和测试；AI 方面，我在探索本地推理、知识检索和 Agent 工具调用。",
-      "近期的公开项目围绕本地 AI 助手、GPU 基准测试和 FastAPI 学习示例展开。",
+      "我有计算机科学与技术本科背景，做过 Python 接口服务、数据处理和生产环境维护。日常工作从接口与数据建模延伸到任务调度、日志排查和部署。",
+      "我也用 AI 编程工具协作开发，通过项目规范、人工代码审查和测试验证改动。做移动应用时，我把构建、真机验证和发布检查纳入迭代流程。",
+    ],
+  },
+  experience: {
+    label: "EXPERIENCE",
+    title: "工程经历",
+    entries: [
+      {
+        title: "自动化任务调度",
+        context: "后端开发",
+        summary:
+          "负责异步 Worker 的设计与开发，覆盖任务分发、执行状态流转、结果回写和失败处理。",
+        detail:
+          "用 Redis List 和 Lua 把任务领取与状态更新合并为原子操作，降低并发下重复领取和状态不一致的风险，并补充执行日志。",
+      },
+      {
+        title: "多格式文档解析",
+        context: "数据工程",
+        summary:
+          "维护 XML 和 HTML 报告的结构化解析与指标计算，适配不同来源和版本的字段差异。",
+        detail:
+          "与数据分析团队核对指标口径，用历史数据回放验证规则变更，并配合 Java 下游服务完成接口联调。",
+      },
+      {
+        title: "模型服务与部署",
+        context: "AI 应用工程",
+        summary:
+          "参与数据清洗、探索性分析和结果报告生成，用 FastAPI 将模型推理封装为统一接口。",
+        detail:
+          "参与 Docker 容器化部署与现场联调，排查环境依赖、服务日志和接口问题，验证版本交付。",
+      },
+      {
+        title: "HarmonyOS 离线阅读器",
+        context: "个人独立交付",
+        summary:
+          "用 ArkTS 和 ArkUI 开发原生 TXT 阅读器，支持多编码导入、章节识别、全文搜索、书签和阅读进度恢复。",
+        detail:
+          "负责需求、架构、代码审查、真机测试和发布，完成应用市场上架。文件和阅读数据在设备本地处理。",
+      },
     ],
   },
   projectsSection: {
     label: "PROJECTS",
     title: "精选项目",
-    description: "公开源码、学习实验与可运行的工具。",
+    description: "从全栈应用到开发者工具，这些项目都提供公开源码。",
   },
   projects: [
+    {
+      name: "FundPilot",
+      category: "全栈应用",
+      description:
+        "独立设计并实现本地投研工作台，集成净值同步、规则评分、持仓诊断和任务中心。将结构化指标与风险标签交给 Ollama 生成简报。",
+      tech: ["FastAPI", "PostgreSQL", "Vue 3", "ECharts", "Ollama"],
+      source: "https://github.com/xerxescom/FundPilot",
+    },
+    {
+      name: "朱砂",
+      category: "开源桌面主题",
+      description:
+        "为 DeepSeek Harness 开发深浅双色主题，优化长对话、代码块和表格。在构建时校验配色对比度，并用冒烟检查覆盖主题切换和偏好迁移。",
+      tech: ["JavaScript", "CSS", "Electron"],
+      source: "https://github.com/xerxescom/dsh-theme-cinnabar",
+    },
     {
       name: "LocalPilot",
       category: "本地 AI 助手",
@@ -81,20 +136,25 @@ export const profile = {
       tech: ["FastAPI", "Pydantic", "Python"],
       source: "https://github.com/xerxescom/fastapi-learning-lab",
     },
-    {
-      name: "FundPilot",
-      category: "本地投研工具",
-      description: "面向基金研究的本地助手，将日常投研流程集中在一个工具中。",
-      tech: ["本地应用", "基金投研"],
-      source: "https://github.com/xerxescom/FundPilot",
-    },
   ] satisfies Project[] as Project[],
   skillsSection: { label: "TOOLKIT", title: "技术栈" },
   skills: [
-    { title: "后端", items: ["Python", "FastAPI", "Pydantic", "REST API"] },
-    { title: "AI 应用", items: ["LangGraph", "RAG", "本地模型推理"] },
-    { title: "工程工具", items: ["Git", "Linux", "Docker"] },
-    { title: "网页", items: ["Astro", "Tailwind CSS", "TypeScript"] },
+    {
+      title: "后端与调度",
+      items: ["Python", "FastAPI", "Django", "Redis", "Lua", "REST API"],
+    },
+    {
+      title: "数据处理",
+      items: ["PostgreSQL", "MySQL", "Neo4j", "Pandas", "Plotly"],
+    },
+    {
+      title: "AI 应用",
+      items: ["Ollama", "LangGraph", "向量检索", "模型推理 API"],
+    },
+    {
+      title: "工程交付",
+      items: ["Docker", "Linux", "Git", "代码审查", "部署与排障"],
+    },
   ],
   contact: {
     label: "CONTACT",

@@ -18,9 +18,9 @@ npm run preview
 
 ## 更新内容
 
-编辑 `src/data/profile.ts` 可更新个人介绍、项目、技术栈和公开联系方式。项目可填写 `source` 和 `demo`，没有地址时相应链接不会出现。邮箱可用 `mailto:` 地址加入 `contact.links`。头像、图标和分享预览图位于 `public/`。
+编辑 `src/data/profile.ts` 可更新个人介绍、工程经历、项目、技术栈和公开联系方式。项目可填写 `source` 和 `demo`，没有地址时相应链接不会出现。邮箱可用 `mailto:` 地址加入 `contact.links`。头像、图标和分享预览图位于 `public/`。
 
-公开项目来自 GitHub 账号 `xerxescom`。添加内容时，仅使用可公开发布的资料及已经可访问的链接。
+公开项目来自 GitHub 账号 `xerxescom`。工程经历使用通用的业务场景和技术职责描述。添加内容时，仅使用可公开发布的资料及已经可访问的链接。
 
 ## Cloudflare Pages
 
