@@ -14,6 +14,7 @@ export type Project = {
     height: number;
     alt: string;
     caption: string;
+    avif?: { sizes: string; candidates: { src: string; width: number }[] };
   };
 };
 
@@ -129,6 +130,14 @@ export const profile: Profile = {
         height: 750,
         alt: "FundPilot 的今日驾驶舱，展示评分信号、数据更新入口和待办事项",
         caption: "今日驾驶舱 · 演示数据",
+        avif: {
+          sizes:
+            "auto, (max-width: 36rem) calc(100vw - 5rem), min(91vw - 4rem, 66rem)",
+          candidates: [
+            { src: "/projects/fundpilot-dashboard-720.avif", width: 720 },
+            { src: "/projects/fundpilot-dashboard-1440.avif", width: 1440 },
+          ],
+        },
       },
     },
     workflowLabel: "系统流程",

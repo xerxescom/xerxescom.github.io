@@ -7,18 +7,30 @@ interface Props {
 }
 
 const { preview } = Astro.props;
+const avifSrcset = preview?.avif?.candidates
+  .map(({ src, width }) => `${sitePath(src)} ${width}w`)
+  .join(", ");
 ---
 
 {preview && (
   <figure class="project-preview">
-    <img
-      src={sitePath(preview.src)}
-      width={preview.width}
-      height={preview.height}
-      alt={preview.alt}
-      loading="lazy"
-      decoding="async"
-    />
+    <picture>
+      {avifSrcset && (
+        <source
+          type="image/avif"
+          srcset={avifSrcset}
+          sizes={preview.avif?.sizes}
+        />
+      )}
+      <img
+        src={sitePath(preview.src)}
+        width={preview.width}
+        height={preview.height}
+        alt={preview.alt}
+        loading="lazy"
+        decoding="async"
+      />
+    </picture>
     <figcaption>{preview.caption}</figcaption>
   </figure>
 )}
