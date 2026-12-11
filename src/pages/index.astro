@@ -208,12 +208,6 @@ const person = JSON.stringify({
       >
         <div class="section-heading">
           <h2 id="experience-title">{profile.experience.title}</h2>
-          <p class="section-description">
-            <time datetime={String(profile.experience.startYear)}>
-              {profile.experience.startYear} 年
-            </time>
-            开始从事后端开发
-          </p>
         </div>
         <div class="experience-list">
           {profile.experience.entries.map((entry) => (

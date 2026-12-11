@@ -56,7 +56,6 @@ type Profile = {
   about: { title: string; description: string };
   experience: {
     title: string;
-    startYear: number;
     entries: {
       title: string;
       context: string;
@@ -167,7 +166,6 @@ export const profile: Profile = {
   },
   experience: {
     title: "工程经历",
-    startYear: 2019,
     entries: [
       {
         title: "自动化任务调度",
