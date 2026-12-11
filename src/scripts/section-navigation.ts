@@ -10,6 +10,7 @@ export function trackSectionNavigation(header: HTMLElement) {
   const last = items[0];
   if (!last) return;
 
+  const root = document.documentElement;
   const scrollKeys = new Set([
     "ArrowUp",
     "ArrowDown",
@@ -19,44 +20,48 @@ export function trackSectionNavigation(header: HTMLElement) {
     "End",
     " ",
   ]);
-  let requestedHash = location.hash;
-  let wasAtBottom = false;
+  let requested:
+    { target: HTMLElement; item: (typeof items)[number] } | undefined;
+  let lockTimer: number | undefined;
   let pending = false;
 
   function update() {
     pending = false;
     const height = window.innerHeight;
-    const marker = Math.max(
-      header.getBoundingClientRect().bottom + 48,
-      height * 0.35,
-    );
-    const atBottom =
-      window.scrollY + height >= document.documentElement.scrollHeight - 2;
-    if (wasAtBottom && !atBottom) requestedHash = "";
-    wasAtBottom = atBottom;
+    const scrollY = window.scrollY;
+    const maxScroll = Math.max(0, root.scrollHeight - height);
+    const atBottom = scrollY >= maxScroll - 2;
 
-    const visible = items.map((item) => ({
-      item,
-      bounds: item.section.getBoundingClientRect(),
-    }));
-    const requested = atBottom
-      ? visible.find(
-          ({ item, bounds }) =>
-            item.link.hash === requestedHash &&
-            bounds.top < height &&
-            bounds.bottom > marker,
-        )?.item
-      : undefined;
-    const active =
-      requested ??
-      (atBottom && visible[0].bounds.top < height - 48
-        ? last
-        : visible.find(({ bounds }) => bounds.top <= marker)?.item);
+    if (requested) {
+      const padding = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+      const targetY = scrollY + requested.target.getBoundingClientRect().top;
+      // 靠近页底的锚点最多只能滚到页面末尾。
+      const destination = Math.max(0, Math.min(maxScroll, targetY - padding));
+      if (Math.abs(scrollY - destination) <= 2) {
+        unlock();
+      } else if (lockTimer === undefined) {
+        requested = undefined;
+      }
+    }
+
+    const active = requested?.item ?? activeFromScroll(height, atBottom);
 
     for (const item of items) {
       if (item === active) item.link.setAttribute("aria-current", "location");
       else item.link.removeAttribute("aria-current");
     }
+  }
+
+  function activeFromScroll(height: number, atBottom: boolean) {
+    const marker = Math.max(
+      header.getBoundingClientRect().bottom + 48,
+      height * 0.35,
+    );
+    if (atBottom && last.section.getBoundingClientRect().top < height - 48)
+      return last;
+    return items.find(
+      ({ section }) => section.getBoundingClientRect().top <= marker,
+    );
   }
 
   function queueUpdate() {
@@ -65,22 +70,47 @@ export function trackSectionNavigation(header: HTMLElement) {
     requestAnimationFrame(update);
   }
 
+  function unlock() {
+    window.clearTimeout(lockTimer);
+    lockTimer = undefined;
+  }
+
   function followScroll() {
-    requestedHash = "";
+    unlock();
+    requested = undefined;
     queueUpdate();
   }
 
-  for (const { link } of items) {
-    link.addEventListener("click", (event) => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
-        return;
-      requestedHash = link.hash;
-      queueUpdate();
-    });
-  }
-  window.addEventListener("hashchange", () => {
-    requestedHash = location.hash;
+  function requestNavigation(hash: string, lockScroll: boolean) {
+    unlock();
+    const target = document.getElementById(hash.slice(1));
+    const item =
+      target && items.find(({ section }) => section.contains(target));
+    requested = target && item ? { target, item } : undefined;
+    if (requested && lockScroll)
+      lockTimer = window.setTimeout(followScroll, 1500);
     queueUpdate();
+  }
+
+  document.addEventListener("click", (event) => {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return;
+    if (!(event.target instanceof Element)) return;
+    const link = event.target.closest<HTMLAnchorElement>('a[href^="#"]');
+    if (link) requestNavigation(link.hash, true);
+  });
+  window.addEventListener("hashchange", () => {
+    // 历史记录可能恢复用户之前停留的位置，继续按实际视口高亮。
+    if (requested?.target.id !== location.hash.slice(1)) {
+      requestNavigation(location.hash, false);
+    }
   });
   window.addEventListener("scroll", queueUpdate, { passive: true });
   window.addEventListener("resize", queueUpdate);
@@ -89,5 +119,5 @@ export function trackSectionNavigation(header: HTMLElement) {
   window.addEventListener("keydown", (event) => {
     if (scrollKeys.has(event.key) && !event.defaultPrevented) followScroll();
   });
-  queueUpdate();
+  requestNavigation(location.hash, true);
 }

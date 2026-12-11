@@ -27,6 +27,8 @@ npm run preview
 
 将独立公开仓库 `xerxes-homepage` 接入 Cloudflare Pages 的 Git 集成。生产分支选 `main`，构建命令填 `npm run verify`，输出目录填 `dist`，设置 `NODE_VERSION=24`。生产环境建议将 `SITE_URL` 设为固定站点地址。以后推送 `main` 即可更新。
 
+推送 `main` 时，GitHub Actions 也会执行 `npm run verify`。
+
 [Cloudflare Pages Git 集成说明](https://developers.cloudflare.com/pages/get-started/git-integration/)
 
 ## GitHub Pages

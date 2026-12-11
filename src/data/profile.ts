@@ -22,6 +22,7 @@ type Profile = {
   navigationLabel: string;
   nav: ProfileLink[];
   actions: {
+    projects: string;
     source: string;
     demo: string;
     npm: string;
@@ -34,9 +35,7 @@ type Profile = {
   };
   featured: {
     slug: string;
-    project: Project & { source: string };
-    sourceLabel: string;
-    caseLabel: string;
+    project: Project;
     workflowLabel: string;
     responsibility: string;
     tradeoff: string;
@@ -92,10 +91,11 @@ export const profile: Profile = {
     { label: "联系", href: "#contact" },
   ],
   actions: {
+    projects: "查看精选项目",
     source: "查看源码",
     demo: "查看演示",
-    npm: "在 npm 查看",
-    store: "在华为应用市场查看",
+    npm: "npm 已发布",
+    store: "已上架 AppGallery",
     skip: "跳到正文",
     themeLight: "切换到浅色主题",
     themeDark: "切换到深色主题",
@@ -112,8 +112,6 @@ export const profile: Profile = {
       tech: ["FastAPI", "PostgreSQL", "Vue 3", "ECharts", "Ollama"],
       source: "https://github.com/xerxescom/FundPilot",
     },
-    sourceLabel: "查看 FundPilot 源码",
-    caseLabel: "阅读项目案例",
     workflowLabel: "系统流程",
     responsibility: "独立完成系统设计、前后端实现、任务状态记录与本地部署。",
     tradeoff:
@@ -145,13 +143,13 @@ export const profile: Profile = {
         summary:
           "负责异步 Worker 的设计与开发，覆盖任务分发、执行状态流转、结果回写和失败处理。",
         detail:
-          "用 Redis List 和 Lua 将领取与状态变更合并为原子操作，缩小并发重复领取的窗口。执行日志可用于追踪任务状态与失败原因。",
+          "用 Redis List 和 Lua 将领取与状态变更合并为原子操作，避免多个 Worker 同时领取同一条队列记录。通过执行日志追踪任务状态与失败原因。",
       },
       {
         title: "多格式文档解析",
         context: "数据工程",
         summary:
-          "维护 XML 和 HTML 报告的结构化解析与指标计算，适配不同来源和版本的字段差异。",
+          "维护 XML 和 HTML 两类报告的结构化解析与指标计算，适配不同来源和版本的字段差异。",
         detail:
           "用历史样本回放检查规则变更后的指标输出，与数据分析团队核对口径，再与 Java 下游服务验证字段和接口响应。",
       },
@@ -161,7 +159,7 @@ export const profile: Profile = {
         summary:
           "参与数据清洗、探索性分析和结果报告生成，用 FastAPI 将模型推理封装为统一接口。",
         detail:
-          "现场联调时，通过统一接口验证推理响应，并结合 Docker 环境和服务日志定位依赖及接口问题。",
+          "参与 Docker 容器化部署，现场联调通过统一接口验证推理响应，并结合容器环境和服务日志定位依赖及接口问题。",
       },
     ],
   },
@@ -173,7 +171,7 @@ export const profile: Profile = {
       name: "栖页 · HarmonyOS 离线阅读器",
       category: "鸿蒙原生应用",
       description:
-        "独立开发并上架的原生 TXT 阅读器，支持多编码导入、章节识别、全文搜索与进度恢复。文件和阅读数据在设备本地处理。",
+        "独立开发的原生 TXT 阅读器，支持多编码导入、章节识别、全文搜索与进度恢复。文件和阅读数据在设备本地处理。",
       tech: ["HarmonyOS", "ArkTS", "ArkUI"],
       store: "https://appgallery.huawei.com/app/detail?id=qingdu.xerxes.app",
     },
@@ -229,6 +227,18 @@ export const profile: Profile = {
     {
       title: "工程交付",
       items: ["Docker", "Linux", "Git", "代码审查", "部署与排障"],
+    },
+    {
+      title: "前端与客户端",
+      items: [
+        "Vue 3",
+        "ECharts",
+        "HarmonyOS",
+        "ArkTS",
+        "ArkUI",
+        "Electron",
+        "CSS",
+      ],
     },
   ],
   contact: {
