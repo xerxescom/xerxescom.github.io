@@ -1,0 +1,23 @@
+---
+import type { Project } from "../data/profile";
+
+interface Props {
+  preview: Project["preview"];
+}
+
+const { preview } = Astro.props;
+---
+
+{preview && (
+  <figure class="project-preview">
+    <img
+      src={preview.src}
+      width={preview.width}
+      height={preview.height}
+      alt={preview.alt}
+      loading="lazy"
+      decoding="async"
+    />
+    <figcaption>{preview.caption}</figcaption>
+  </figure>
+)}

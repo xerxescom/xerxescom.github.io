@@ -362,72 +362,67 @@ nav a[aria-current="location"] {
   white-space: nowrap;
 }
 
-.flow {
+.flow-stages,
+.flow-outputs {
   display: grid;
-  gap: 0;
-  padding: 0;
-  list-style: none;
+  gap: 1.25rem;
 }
 
 .flow li {
   position: relative;
-  display: grid;
-  grid-template-columns: 1.4rem minmax(0, 1fr);
-  min-height: 3.5rem;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.5rem 0.65rem;
-  padding-inline-start: 1.5rem;
-  border-top: 1px solid var(--panel-line);
+  padding: 0.55rem 0.4rem;
+  border: 1px solid var(--panel-line);
   background: var(--panel);
+  text-align: center;
 }
 
-.flow li::before,
-.flow li::after {
+.flow-stages {
+  width: 75%;
+  margin-inline: auto;
+}
+
+.flow-stages li::after,
+.flow-outputs li::before {
   position: absolute;
-  inset-inline-start: 0.8rem;
-  translate: -50% 0;
-  content: "";
-  pointer-events: none;
-}
-
-.flow li::before {
-  inset-block: -1px 0;
+  inset-inline-start: 50%;
   inline-size: 1px;
   background: var(--panel-accent);
-  opacity: 0.4;
+  content: "";
 }
 
-.flow li:first-child::before {
-  inset-block-start: 50%;
+.flow-stages li::after {
+  inset-block-start: 100%;
+  block-size: 1.3rem;
 }
 
-.flow li:last-child::before {
-  inset-block-end: 50%;
+.flow-outputs {
+  --branch-gap: 0.75rem;
+  position: relative;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--branch-gap);
+  padding-top: 2.15rem;
 }
 
-.flow li::after {
-  inset-block-start: 50%;
-  inline-size: 0.35rem;
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  border-radius: 50%;
+.flow-outputs::before {
+  position: absolute;
+  inset-block-start: 1.25rem;
+  inset-inline: calc(25% - var(--branch-gap) / 4);
+  block-size: 1px;
   background: var(--panel-accent);
+  content: "";
 }
 
-.flow li:last-child {
-  border-bottom: 1px solid var(--panel-line);
+.flow-outputs li::before {
+  inset-block-end: 100%;
+  block-size: 0.95rem;
 }
 
-.flow-number {
-  color: var(--panel-accent);
-  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
-  font-size: 0.83rem;
-  font-variant-numeric: tabular-nums;
+.flow-outputs li:first-child {
+  border-color: var(--panel-accent);
 }
 
 .flow strong,
-.flow li div > span {
+.flow li > span {
   display: block;
 }
 
@@ -435,7 +430,7 @@ nav a[aria-current="location"] {
   font-size: 0.92rem;
 }
 
-.flow li div > span {
+.flow li > span {
   margin-top: 0.12rem;
   color: var(--panel-muted);
   font-size: 0.76rem;
@@ -462,7 +457,6 @@ nav a[aria-current="location"] {
 }
 
 .section-description,
-.about-copy p + p,
 .experience-copy p + p {
   margin-top: 0.55rem;
 }
@@ -501,6 +495,35 @@ nav a[aria-current="location"] {
 .project-featured .project-description {
   max-width: 32em;
   margin-top: 0.85rem;
+}
+
+.project-featured .project-preview {
+  grid-column: 1 / -1;
+  margin-top: 1rem;
+}
+
+.project-body-with-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(9rem, 12rem);
+  align-items: start;
+  gap: 1rem 1.5rem;
+}
+
+.project-body-with-preview .project-preview {
+  max-width: 12rem;
+}
+
+.project-preview img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+}
+
+.project-preview figcaption {
+  margin-top: 0.45rem;
+  color: var(--muted);
+  font-size: 0.83rem;
 }
 
 .case-details {
@@ -558,7 +581,7 @@ nav a[aria-current="location"] {
 
 .skill-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: 2fr repeat(2, minmax(0, 1fr));
   gap: 1.25rem;
   margin-top: 1.5rem;
 }
@@ -669,18 +692,33 @@ nav a[aria-current="location"] {
   color: var(--muted);
 }
 
+.not-found nav {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.not-found nav .primary {
+  color: var(--paper);
+}
+
 @media (max-width: 64rem) {
   .skill-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .skill:last-child:nth-child(odd) {
+  .skill:first-child {
     grid-column: 1 / -1;
   }
 }
 
 @media (max-width: 56rem) {
   .hero {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 48rem) {
+  .project-body-with-preview {
     grid-template-columns: 1fr;
   }
 }
@@ -701,14 +739,18 @@ nav a[aria-current="location"] {
     padding-top: 0.5rem;
   }
 
-  nav {
+  .header-inner nav {
     grid-row: 2;
     grid-column: 1 / -1;
     justify-content: space-between;
     gap: 0.25rem;
   }
 
-  nav a {
+  .header-inner nav a {
+    display: grid;
+    min-height: 2.75rem;
+    place-items: center;
+    padding-inline: 0.25rem;
     font-size: 0.82rem;
   }
 

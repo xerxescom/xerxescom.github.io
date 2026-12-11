@@ -13,8 +13,13 @@ const { title, description, home } = profile.notFound;
     <img class="brand-mark" src="/favicon.svg" width="30" height="30" alt="" />
     <h1>{title}</h1>
     <p>{description}</p>
-    <a class="button primary" href="/">
-      {home}
-    </a>
+    <nav aria-label={profile.navigationLabel}>
+      <a class="button primary" href="/">
+        {home}
+      </a>
+      {profile.nav.map(({ href, label }) => (
+        <a href={`/${href}`}>{label}</a>
+      ))}
+    </nav>
   </main>
 </BaseLayout>

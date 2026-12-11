@@ -1,10 +1,10 @@
 ---
 import { profile } from "../data/profile";
 import ProjectLinks from "../components/ProjectLinks.astro";
+import ProjectPreview from "../components/ProjectPreview.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const featuredProject = profile.featured.project;
-const visibleProjects = profile.projects.filter((project) => !project.hidden);
 const url = new URL("/", Astro.site ?? Astro.url);
 const shareImage = new URL(profile.shareImage, url);
 const person = JSON.stringify({
@@ -15,7 +15,7 @@ const person = JSON.stringify({
   jobTitle: profile.role,
   description: profile.description,
   knowsAbout: [...new Set(profile.skills.flatMap(({ items }) => items))],
-  sameAs: [profile.github],
+  sameAs: [profile.github, profile.npmProfile],
 }).replaceAll("<", "\\u003c");
 ---
 
@@ -126,19 +126,24 @@ const person = JSON.stringify({
             <span>{featuredProject.name}</span>
             <span>{profile.featured.workflowLabel}</span>
           </figcaption>
-          <ol class="flow">
-            {profile.featured.workflow.map((step, index) => (
-              <li>
-                <span class="flow-number" aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <strong>{step.title}</strong>
-                  <span>{step.detail}</span>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <div class="flow">
+            <ol class="flow-stages" role="list">
+              {profile.featured.workflow.stages.map((stage) => (
+                <li>
+                  <strong>{stage.title}</strong>
+                  <span>{stage.detail}</span>
+                </li>
+              ))}
+            </ol>
+            <ul class="flow-outputs" role="list">
+              {profile.featured.workflow.outputs.map((output) => (
+                <li>
+                  <strong>{output.title}</strong>
+                  <span>{output.condition}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </figure>
       </section>
       <section class="section" id="projects" aria-labelledby="projects-title">
@@ -166,18 +171,24 @@ const person = JSON.stringify({
               <dd>{featuredProject.tech.join(" / ")}</dd>
             </div>
           </dl>
+          <ProjectPreview preview={featuredProject.preview} />
         </article>
         <div class="project-list">
-          {visibleProjects.map((project) => (
+          {profile.projects.map((project) => (
             <article class="project">
               <div>
                 <p class="project-category">{project.category}</p>
                 <h3>{project.name}</h3>
               </div>
-              <div>
-                <p class="project-description">{project.description}</p>
-                <p class="project-tech">{project.tech.join(" / ")}</p>
-                <ProjectLinks project={project} />
+              <div
+                class:list={{ "project-body-with-preview": project.preview }}
+              >
+                <div>
+                  <p class="project-description">{project.description}</p>
+                  <p class="project-tech">{project.tech.join(" / ")}</p>
+                  <ProjectLinks project={project} />
+                </div>
+                <ProjectPreview preview={project.preview} />
               </div>
             </article>
           ))}
@@ -187,11 +198,7 @@ const person = JSON.stringify({
         <div class="section-heading">
           <h2 id="about-title">{profile.about.title}</h2>
         </div>
-        <div class="about-copy">
-          {profile.about.paragraphs.map((paragraph) => (
-            <p>{paragraph}</p>
-          ))}
-        </div>
+        <p class="about-copy">{profile.about.description}</p>
       </section>
       <section
         class="section"
@@ -200,6 +207,12 @@ const person = JSON.stringify({
       >
         <div class="section-heading">
           <h2 id="experience-title">{profile.experience.title}</h2>
+          <p class="section-description">
+            <time datetime={String(profile.experience.startYear)}>
+              {profile.experience.startYear} 年
+            </time>
+            开始从事后端开发
+          </p>
         </div>
         <div class="experience-list">
           {profile.experience.entries.map((entry) => (

@@ -25,6 +25,7 @@ jobs:
           node-version-file: .node-version
           cache: npm
       - run: npm ci
+      - run: npx playwright install --with-deps --only-shell chromium
       - run: npm run verify
   build:
     if: github.event_name != 'pull_request' && github.event.repository.name == format('{0}.github.io', github.repository_owner)
@@ -36,9 +37,8 @@ jobs:
           node-version-file: .node-version
           cache: npm
       - run: npm ci
+      - run: npx playwright install --with-deps --only-shell chromium
       - run: npm run verify
-        env:
-          SITE_URL: https://${{ github.repository_owner }}.github.io
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
