@@ -669,12 +669,19 @@ nav a[aria-current="location"] {
   color: var(--muted);
 }
 
+@media (max-width: 64rem) {
+  .skill-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .skill:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (max-width: 56rem) {
   .hero {
     grid-template-columns: 1fr;
-  }
-  .skill-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
