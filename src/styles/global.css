@@ -725,7 +725,11 @@ nav a[aria-current="location"] {
 
 @media (max-width: 36rem) {
   html {
-    scroll-padding-top: 8rem;
+    scroll-padding-top: 1rem;
+  }
+
+  .site-header {
+    position: relative;
   }
 
   .shell {

@@ -1,6 +1,9 @@
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  site: "https://xerxescom.github.io",
+  site:
+    process.env.SITE_URL ||
+    process.env.CF_PAGES_URL ||
+    "https://xerxescom.github.io",
   output: "static",
 });

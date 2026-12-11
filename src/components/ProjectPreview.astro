@@ -1,5 +1,6 @@
 ---
 import type { Project } from "../data/profile";
+import { sitePath } from "../data/site";
 
 interface Props {
   preview: Project["preview"];
@@ -11,7 +12,7 @@ const { preview } = Astro.props;
 {preview && (
   <figure class="project-preview">
     <img
-      src={preview.src}
+      src={sitePath(preview.src)}
       width={preview.width}
       height={preview.height}
       alt={preview.alt}

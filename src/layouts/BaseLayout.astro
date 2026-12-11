@@ -1,6 +1,7 @@
 ---
 import ThemeHead from "../components/ThemeHead.astro";
 import { profile } from "../data/profile";
+import { sitePath } from "../data/site";
 import "../styles/global.css";
 
 interface Props {
@@ -20,8 +21,12 @@ const { title, description, bodyId } = Astro.props;
     <meta name="description" content={description} />
     <ThemeHead />
     <title>{title}</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href={sitePath("favicon.svg")} />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href={sitePath("apple-touch-icon.png")}
+    />
     <slot name="head" />
   </head>
   <body id={bodyId}>

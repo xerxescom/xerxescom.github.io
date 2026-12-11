@@ -1,12 +1,13 @@
 ---
 import { profile } from "../data/profile";
+import { sitePath } from "../data/site";
 import ProjectLinks from "../components/ProjectLinks.astro";
 import ProjectPreview from "../components/ProjectPreview.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const featuredProject = profile.featured.project;
-const url = new URL("/", Astro.site ?? Astro.url);
-const shareImage = new URL(profile.shareImage, url);
+const url = new URL(sitePath(), Astro.site ?? Astro.url);
+const shareImage = new URL(sitePath(profile.shareImage), url);
 const person = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "Person",
@@ -48,7 +49,7 @@ const person = JSON.stringify({
       <a class="wordmark" href="#top">
         <img
           class="brand-mark"
-          src="/favicon.svg"
+          src={sitePath("favicon.svg")}
           width="30"
           height="30"
           alt=""

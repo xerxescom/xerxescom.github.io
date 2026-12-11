@@ -87,6 +87,28 @@ test("404 页保留 404 状态并可直达首页章节", async (t) => {
   );
 });
 
+test("手机端跳转到章节后，头部滚出视口并更新导航高亮", async (t) => {
+  const page = await openPage(t, {
+    viewport: { width: 390, height: 850 },
+    reducedMotion: "reduce",
+  });
+  await page.goto(origin);
+  const projects = page
+    .getByRole("navigation")
+    .getByRole("link", { name: "项目" });
+  await projects.click();
+  await page.waitForURL(`${origin}/#projects`);
+  await page.waitForFunction(() =>
+    document
+      .querySelector('nav a[href="#projects"]')
+      ?.matches('[aria-current="location"]'),
+  );
+  const header = await page.getByRole("banner").boundingBox();
+  const section = await page.locator("#projects").boundingBox();
+  assert.ok(header.y + header.height <= 0, "头部应随页面滚出视口");
+  assert.ok(section.y >= 0 && section.y <= 24, "章节应紧靠视口顶部");
+});
+
 test("sitemap 和 robots 使用首页 canonical，分享图尺寸与元数据一致", async (t) => {
   const page = await openPage(t);
   await page.goto(origin);

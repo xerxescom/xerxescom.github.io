@@ -1,8 +1,10 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { profile } from "../data/profile";
+import { sitePath } from "../data/site";
 
 const { title, description, home } = profile.notFound;
+const homePath = sitePath();
 ---
 
 <BaseLayout title={`${title} · ${profile.name}`} description={description}>
@@ -10,15 +12,21 @@ const { title, description, home } = profile.notFound;
     <meta name="robots" content="noindex" />
   </Fragment>
   <main class="shell not-found">
-    <img class="brand-mark" src="/favicon.svg" width="30" height="30" alt="" />
+    <img
+      class="brand-mark"
+      src={sitePath("favicon.svg")}
+      width="30"
+      height="30"
+      alt=""
+    />
     <h1>{title}</h1>
     <p>{description}</p>
     <nav aria-label={profile.navigationLabel}>
-      <a class="button primary" href="/">
+      <a class="button primary" href={homePath}>
         {home}
       </a>
       {profile.nav.map(({ href, label }) => (
-        <a href={`/${href}`}>{label}</a>
+        <a href={`${homePath}${href}`}>{label}</a>
       ))}
     </nav>
   </main>
